@@ -57,3 +57,5 @@ make
 ## 👤 Author
 
 Sanchit Pahadi
+sanchit.pahadi4u@gmail.com
+
