@@ -28,6 +28,7 @@ void Engine::initEverything(Scene& scene)
         if (!SceneSerializer::Save(scene, path))
             std::cout << "[Engine] Save FAILED: " << path << "\n";
     };
+    
     ui.GetGameState().onLoad = [this, &scene]() {
         const std::string& path = ui.GetGameState().currentScenePath;
         std::cout << "[Engine] Loading: " << path << "\n";
@@ -52,7 +53,7 @@ void Engine::initEverything(Scene& scene)
     glViewport(0, 0, width, height);
 
 
-    grid.Init(100, 100, 1.0f);
+    grid.Init(10, 10, 1.0f);
 
     quadMesh.Initc(rectVertices, rectIndices);
     tileShader.Init("Resources/tile.vs", "Resources/tile.fs");
@@ -124,8 +125,6 @@ void Engine::loop(Scene& scene)
 
         if (selectedEntity != (Entity)-1)
             ui.SetSelectedEntity(selectedEntity);
-
-        
 
         //  3D render 
         render.Draw(scene, camera, selectedEntity);

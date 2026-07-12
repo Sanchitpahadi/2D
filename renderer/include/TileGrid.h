@@ -4,8 +4,8 @@
 
 struct TileGrid
 {
-    int width  = 100;
-    int height = 100;
+    int width  = 10;
+    int height = 10;
     float tileSize = 1.0f;
 
     std::vector<int> tiles;
