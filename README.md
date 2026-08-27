@@ -1,28 +1,11 @@
 # Game Dev 2D
 
-## 📌 Overview
-
+## Overview
 This project is a custom-built 2D engine developed from scratch using C++ and OpenGL. Alot of this needs to work to make this complte game engine
 so alot of devlopments needs to happend and if you want to add any feature your help is apriciated for upload ask the permisiion in my gmail other anything is fine
 ---
 
-## 🎯 Current Features
-
-* Custom rendering pipeline using OpenGL
-* Entity-component style architecture
-* Transform system (position, rotation, scale)
-* Camera system (view + projection)
-* ImGui-based debugging UI
-
----
-
-## 🧠 Motivation
-
-Most beginner projects focus only on rendering. This project is built to explore:
-  game devlopment and ai use in training it
-
-
-## ⚙️ Architecture Overview
+## Architecture Overview
 
 The engine is structured into modular systems:
 
@@ -36,11 +19,9 @@ The engine is structured into modular systems:
 
 ---
 
-
-
-## 🖥️ Build & Run
-
+## Build & Run
 ```bash
+sudo apt update && sudo apt install -y build-essential cmake libglfw3-dev libgl1-mesa-dev xorg-dev libglew-dev
 git clone https://github.com/Sanchitpahadi/2d
 cd engine
 
