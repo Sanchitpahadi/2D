@@ -17,6 +17,6 @@ void PhysicsSystem::Update(Scene& scene, float dt)
         scene.transforms[entity].position += rb.velocity * dt;
     }
 
-    auto contacts = collisionSystem.Detect(scene);
+    const auto& contacts = collisionSystem.Detect(scene);
     collisionSystem.Resolve(scene, contacts);
 }

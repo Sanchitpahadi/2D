@@ -13,7 +13,6 @@
 #include "HierarchyPanel.h"
 #include "InspectorPanel.h"
 #include "StatsPanel.h"
-#include "OrbitsPanel.h"
 #include "BodiesPanel.h"
 
 // DEIMGUI
@@ -57,8 +56,6 @@ public:
         if (inspector.show) inspector.Show(&gameState);
         if (stats.show) stats.Show(&gameState);
         if (bpanel.show) bpanel.Show(&gameState);
-        if (opanel.show) opanel.Show(&gameState);
-
     }
 
     void rendering() {
@@ -73,7 +70,6 @@ public:
         }
     }
 
-    // ── Accessors ─────────────────────────────────────────────────────────
     GameState& GetGameState()        { return gameState; }
     bool IsPlaying()           const { return gameState.isPlaying; }
     bool IsPaused()            const { return gameState.isPaused; }
@@ -90,5 +86,4 @@ private:
     InspectorPanel inspector;
     StatsPanel     stats;
     BodiesPanel    bpanel;
-    OrbitsPanel    opanel;
 };

@@ -16,6 +16,9 @@ public:
 
     void Draw(TileGrid& grid, Camera& camera)
     {
+        if (grid.width <= 0 || grid.height <= 0 || !quadMesh)
+            return;
+
         glm::mat4 view = camera.GetViewMatrix();
         glm::mat4 proj = camera.GetProjection();
 
@@ -29,14 +32,14 @@ public:
 
         quadMesh->Bind();
 
+        int uModelLoc = shader.GetUniformLocation("uModel");
+        int uTypeLoc  = shader.GetUniformLocation("uType");
+
         for (int x = 0; x < grid.width; x++)
         {
             for (int y = 0; y < grid.height; y++)
             {
-                int type;
-
-                if(x %2 ==0 &&y %2 ==0) type = 1;
-                else type =3 ;
+                int type = (x % 2 == 0 && y % 2 == 0) ? 1 : 3;
 
                 glm::vec3 pos(
                     x * grid.tileSize,
@@ -47,8 +50,10 @@ public:
                 glm::mat4 model = glm::translate(glm::mat4(1.0f), pos);
                 model = glm::scale(model, glm::vec3(grid.tileSize));
 
-                shader.setMat4("uModel", model);
-                shader.setInt("uType", type);
+                if (uModelLoc != -1)
+                    glUniformMatrix4fv(uModelLoc, 1, GL_FALSE, glm::value_ptr(model));
+                if (uTypeLoc != -1)
+                    glUniform1i(uTypeLoc, type);
 
                 glDrawElements(
                     GL_TRIANGLES,

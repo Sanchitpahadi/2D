@@ -22,9 +22,7 @@ public:
     ~Mesh();
     void Initc(const std::vector<float>& vertices,
          const std::vector<unsigned int>& indices);
-    
-    void Inito(const std::vector<float>& vertices,
-         const std::vector<unsigned int>& indices);
+
     void Bind() const;
     void Unbind() const;
 

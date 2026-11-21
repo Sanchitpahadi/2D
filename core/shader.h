@@ -15,6 +15,7 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <unordered_map>
         /*
         
         catch (std::ifstream::failure& e)
@@ -78,47 +79,76 @@ public:
 
         glDeleteShader(vertex);
         glDeleteShader(fragment);
+        m_UniformLocationCache.clear();
     }
-
 
     void use() const
     {
-          if (ID == 0) {
+        if (ID == 0) {
             std::cerr << "ERROR: Shader not initialized. Call Init() first!" << std::endl;
             return;
         }
         glUseProgram(ID);
     }
 
-void setMat4(const std::string& name, const glm::mat4& mat) const
-{
-    if (ID == 0) {
-        std::cerr << "ERROR: Shader not initialized!" << std::endl;
-        return;
-    }
-    glUniformMatrix4fv(glGetUniformLocation(ID, name.c_str()), 1, GL_FALSE, glm::value_ptr(mat));
-}
+    int GetUniformLocation(const std::string& name) const
+    {
+        if (ID == 0) return -1;
+        auto it = m_UniformLocationCache.find(name);
+        if (it != m_UniformLocationCache.end())
+            return it->second;
 
-void setVec3(const std::string& name, const glm::vec3& value) const
-{
-    if (ID == 0) {
-        std::cerr << "ERROR: Shader not initialized!" << std::endl;
-        return;
+        int location = glGetUniformLocation(ID, name.c_str());
+        m_UniformLocationCache[name] = location;
+        return location;
     }
-    glUniform3fv(glGetUniformLocation(ID, name.c_str()), 1, glm::value_ptr(value));
-}
 
-void setInt(const std::string& name, int value) const
-{
-    if (ID == 0) {
-        std::cerr << "ERROR: Shader not initialized!" << std::endl;
-        return;
+    void setMat4(const std::string& name, const glm::mat4& mat) const
+    {
+        int loc = GetUniformLocation(name);
+        if (loc != -1) glUniformMatrix4fv(loc, 1, GL_FALSE, glm::value_ptr(mat));
     }
-    glUniform1i(glGetUniformLocation(ID, name.c_str()), value);
-}
-    inline unsigned int GetShaderProgram(){return ID;};
+
+    void setVec3(const std::string& name, const glm::vec3& value) const
+    {
+        int loc = GetUniformLocation(name);
+        if (loc != -1) glUniform3fv(loc, 1, glm::value_ptr(value));
+    }
+
+    void setInt(const std::string& name, int value) const
+    {
+        int loc = GetUniformLocation(name);
+        if (loc != -1) glUniform1i(loc, value);
+    }
+
+    void setBool(const std::string& name, bool value) const
+    {
+        int loc = GetUniformLocation(name);
+        if (loc != -1) glUniform1i(loc, (int)value);
+    }
+
+    void setFloat(const std::string& name, float value) const
+    {
+        int loc = GetUniformLocation(name);
+        if (loc != -1) glUniform1f(loc, value);
+    }
+
+    void setVec2(const std::string& name, const glm::vec2& value) const
+    {
+        int loc = GetUniformLocation(name);
+        if (loc != -1) glUniform2fv(loc, 1, glm::value_ptr(value));
+    }
+
+    void setVec4(const std::string& name, const glm::vec4& value) const
+    {
+        int loc = GetUniformLocation(name);
+        if (loc != -1) glUniform4fv(loc, 1, glm::value_ptr(value));
+    }
+
+    inline unsigned int GetShaderProgram() const { return ID; }
 
 private:
+    mutable std::unordered_map<std::string, int> m_UniformLocationCache;
 
     void checkCompileErrors(unsigned int shader, std::string type)
     {

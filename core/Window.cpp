@@ -25,6 +25,7 @@ Window::Window(int width, int height, const std::string& title)
     }
 
     glfwMakeContextCurrent(m_Window);
+    glfwSwapInterval(1); // Enable VSync: synchronizes loop to monitor refresh rate (60/144Hz) to eliminate CPU busy-wait
 
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
     {

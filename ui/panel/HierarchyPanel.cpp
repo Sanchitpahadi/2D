@@ -15,7 +15,6 @@ void HierarchyPanel::Show(GameState* gs)
 
     ImGui::Text("Entities: %d", (int)gs->scene->entities.size());
 
-    // ── Add entity ────────────────────────────────────────────────────────
     static char newName[64] = "Entity";
     ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - 80.0f);
     ImGui::InputText("##newname", newName, sizeof(newName));
@@ -28,7 +27,6 @@ void HierarchyPanel::Show(GameState* gs)
 
     ImGui::Separator();
 
-    // ── Entity list ───────────────────────────────────────────────────────
     if (ImGui::TreeNodeEx("Scene", ImGuiTreeNodeFlags_DefaultOpen)) {
         Entity toDelete = (Entity)-1;
 
@@ -50,7 +48,6 @@ void HierarchyPanel::Show(GameState* gs)
             }
         }
 
-        // Defer deletion so we don't invalidate the iterator mid-loop
         if (toDelete != (Entity)-1) {
             if (gs->selectedObjectID == (int)toDelete)
                 gs->selectedObjectID = -1;

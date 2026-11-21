@@ -1,59 +1,91 @@
 #include "Texture.h"
 #include <Glad/glad.h>
-
 #include "std_img.h"
 #include <iostream>
+#include <utility>
 
 Texture::Texture(const char* path) {
-    // Generate and bind the texture
     glGenTextures(1, &texture);
     glBindTexture(GL_TEXTURE_2D, texture);
 
-    // Set texture wrapping and filtering parameters
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST); // Crisp 2D pixels!
 
-    // Load the texture image data
-    stbi_set_flip_vertically_on_load(true);  // Flip image if necessary
+    stbi_set_flip_vertically_on_load(true);
     unsigned char* data = stbi_load(path, &width, &height, &nrChannels, 0);
 
     if (data) {
-        // Determine the texture format based on the number of channels
-        GLenum format;
-        if (nrChannels == 1)
-            format = GL_RED;
-        else if (nrChannels == 3)
-            format = GL_RGB;
-        else if (nrChannels == 4)
-            format = GL_RGBA;
-        else
-            format = GL_RGB;  // Default to RGB if format is unexpected
+        GLenum internalFormat = GL_RGBA8;
+        GLenum dataFormat = GL_RGBA;
 
-        // Generate the texture
-        glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+        if (nrChannels == 4) {
+            internalFormat = GL_RGBA8;
+            dataFormat = GL_RGBA;
+        } else if (nrChannels == 3) {
+            internalFormat = GL_RGB8;
+            dataFormat = GL_RGB;
+        } else if (nrChannels == 1) {
+            internalFormat = GL_R8;
+            dataFormat = GL_RED;
+        }
+
+        glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height, 0, dataFormat, GL_UNSIGNED_BYTE, data);
         glGenerateMipmap(GL_TEXTURE_2D);
-        std::cout << path << std::endl;
-
-    }
-    else {
-        std::cout << "Failed to load texture: " << path << std::endl;
+        std::cout << "[Texture] Loaded: " << path << " (" << width << "x" << height << ", " << nrChannels << "ch)\n";
+    } else {
+        std::cerr << "[Texture] Failed to load: " << path << std::endl;
     }
 
-    // Free image data
     stbi_image_free(data);
 }
 
+Texture::Texture(uint32_t color)
+    : width(1), height(1), nrChannels(4)
+{
+    glGenTextures(1, &texture);
+    glBindTexture(GL_TEXTURE_2D, texture);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, &color);
+}
+
+Texture::Texture(Texture&& o) noexcept
+    : texture(o.texture), width(o.width), height(o.height), nrChannels(o.nrChannels)
+{
+    o.texture = 0;
+}
+
+Texture& Texture::operator=(Texture&& o) noexcept
+{
+    if (this != &o) {
+        if (texture) glDeleteTextures(1, &texture);
+        texture = o.texture;
+        width = o.width;
+        height = o.height;
+        nrChannels = o.nrChannels;
+        o.texture = 0;
+    }
+    return *this;
+}
+
 Texture::~Texture() {
-    glDeleteTextures(1, &texture);
+    if (texture) {
+        glDeleteTextures(1, &texture);
+        texture = 0;
+    }
 }
 
 void Texture::Bind(unsigned int slot) const {
-    glActiveTexture(GL_TEXTURE0 + slot);  // Activate the specified texture unit
+    glActiveTexture(GL_TEXTURE0 + slot);
     glBindTexture(GL_TEXTURE_2D, texture);
 }
 
 void Texture::Unbind() const {
-    glBindTexture(GL_TEXTURE_2D, 0);  // Unbind the texture
+    glBindTexture(GL_TEXTURE_2D, 0);
 }
