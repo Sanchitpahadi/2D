@@ -35,9 +35,10 @@ public:
 
         ImGuiIO& io = ImGui::GetIO();
         io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-        io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+        // for making the diffrent wiindows be out of the main window
+      //  io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
 
-        ImGui::StyleColorsDark();
+        ImGui::StyleColorsLight();
         ImGui_ImplGlfw_InitForOpenGL(win, true);
         ImGui_ImplOpenGL3_Init("#version 330");
     }
@@ -51,11 +52,12 @@ public:
     // Tick all panels
     void basic() {
         dockspace.Show();
-        toolbar  .Show(&gameState);
+        toolbar.Show(&gameState);
         if (hierarchy.show) hierarchy.Show(&gameState);
         if (inspector.show) inspector.Show(&gameState);
         if (stats.show) stats.Show(&gameState);
         if (bpanel.show) bpanel.Show(&gameState);
+
     }
 
     void rendering() {
@@ -70,7 +72,8 @@ public:
         }
     }
 
-    GameState& GetGameState()        { return gameState; }
+    //  Accessors
+    GameState& GetGameState() { return gameState; }
     bool IsPlaying()           const { return gameState.isPlaying; }
     bool IsPaused()            const { return gameState.isPaused; }
     int  GetSelectedObjectID() const { return gameState.selectedObjectID; }

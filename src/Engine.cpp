@@ -113,7 +113,7 @@ void Engine::loop(Scene& scene)
             camera.SetAspectRatio(static_cast<float>(width) / static_cast<float>(height));
         }
 
-        render.SetClearColor(0.14f, 0.14f, 0.18f, 1.0f);
+        render.SetClearColor(1.0f, 1.0f, 1.0f, 1.0f);
         render.Clear();
 
         float deltaTime = t.Delta();
