@@ -2,6 +2,8 @@
 
 #### Works in Cmake window and linux both . 
 
+![This is how it will look |700](Resources/pic/main.png)
+
 The Blender-style interface of the engine on its own, with one OpenGL triangle to try it on.
 
 - **Run it:** double-click `UiTriangle.exe` (keep `Resources` next to it).
