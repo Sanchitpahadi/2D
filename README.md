@@ -1,42 +1,20 @@
-# Game Dev 2D
+# UI Triangle
 
-## Overview
-This project is a custom-built 2D engine developed from scratch using C++ and OpenGL. Alot of this needs to work to make this complte game engine
-so alot of devlopments needs to happend and if you want to add any feature your help is apriciated for upload ask the permisiion in my gmail other anything is fine
----
+#### Works in Cmake window and linux both . 
 
-## Architecture Overview
+The Blender-style interface of the engine on its own, with one OpenGL triangle to try it on.
 
-The engine is structured into modular systems:
+- **Run it:** double-click `UiTriangle.exe` (keep `Resources` next to it).
+- **Change it:** open this folder in Visual Studio (File > Open > Folder), pick `UiTriangle.exe` next to the
+  green button and press F5. Start with `src/ui/MyPanel.cpp`.
+- **Guide:** `ui-triangle-guide.pdf`
 
-* **Scene** → manages entities and components
-* **Transform Component** → spatial data
-* **Renderer** → mesh + shader pipeline
-* **Physics System** → motion and force updates
-* **Camera** → view/projection handling
-* **UI Layer (ImGui)** → debugging and interaction
-* **GridLayout** -> tile based one fun
-
----
-
-## Build & Run
-```bash
-sudo apt update && sudo apt install -y build-essential cmake libglfw3-dev libgl1-mesa-dev xorg-dev libglew-dev
-git clone https://github.com/Sanchitpahadi/2d
-cd engine
-
-mkdir build
-cd build
-
-cmake ..
-make
+```
+src/AppState.h      every value the interface can change
+src/Triangle.cpp    all the OpenGL: reads AppState, draws
+src/main.cpp        the window and the loop
+src/ui/             the interface, one file per panel
+third_party/        Dear ImGui, GLFW, glad (unchanged)
 ```
 
----
-
-
-## 👤 Author
-
-Sanchit Pahadi
-sanchit.pahadi4u@gmail.com
-
+Linux: `sudo apt install xorg-dev cmake g++`, then `cmake -S . -B build && cmake --build build`.
